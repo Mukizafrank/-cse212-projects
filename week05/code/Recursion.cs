@@ -1,4 +1,5 @@
 using System.Collections;
+using NuGet.Frameworks;
 
 public static class Recursion
 {
@@ -14,8 +15,15 @@ public static class Recursion
     /// </summary>
     public static int SumSquaresRecursive(int n)
     {
-        // TODO Start Problem 1
-        return 0;
+        // base case
+        if (n <= 0)
+            return 0;
+
+           // recursive case
+        if (n > 0) 
+            return n * n + SumSquaresRecursive(n - 1);
+
+            return 0; 
     }
 
     /// <summary>
@@ -39,7 +47,21 @@ public static class Recursion
     /// </summary>
     public static void PermutationsChoose(List<string> results, string letters, int size, string word = "")
     {
-        // TODO Start Problem 2
+        // base case
+        if (word.Length == size)
+        {
+            results.Add(word);
+            return;
+        }
+
+        // recursive case
+        for (int i = 0; i < letters.Length; i++)
+        {
+            char c = letters[i];
+            string newWord = word + c;
+            string newLetters = letters.Substring(0, i) + letters.Substring(i + 1);
+            PermutationsChoose(results, newLetters, size, newWord);
+        }
     }
 
     /// <summary>
@@ -97,9 +119,22 @@ public static class Recursion
             return 4;
 
         // TODO Start Problem 3
+        if (remember == null)
+        {
+            remember = new Dictionary<int, decimal>();
+        }
 
-        // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
+        // Check if the result for this value of 's' is already in the dictionary
+
+        // Check if the result for this value of 's' is already in the dictionary
+        if (remember.ContainsKey(s))
+        {
+            return remember[s];
+        }
+
+        decimal ways = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
+         
+         remember[s] = ways; 
         return ways;
     }
 
@@ -117,8 +152,24 @@ public static class Recursion
     /// some of the string functions like IndexOf and [..X] / [X..] to be useful in solving this problem.
     /// </summary>
     public static void WildcardBinary(string pattern, List<string> results)
+    
     {
-        // TODO Start Problem 4
+        // base case
+      if(pattern.IndexOf('*') == -1)
+        {
+            results.Add(pattern);
+            return;
+        }
+
+        // recursive case
+        int starIndex = pattern.IndexOf('*');
+        string before = pattern.Substring(0, starIndex);
+        string after = pattern.Substring(starIndex + 1);
+
+        WildcardBinary(before + "0" + after, results);
+        WildcardBinary(before + "1" + after, results);
+
+
     }
 
     /// <summary>
@@ -132,12 +183,38 @@ public static class Recursion
         if (currPath == null) {
             currPath = new List<ValueTuple<int, int>>();
         }
-        
-        // currPath.Add((1,2)); // Use this syntax to add to the current path
 
-        // TODO Start Problem 5
+
+        
+    // currPath.Add((1,2)); // Use this syntax to add to the current path
+    currPath.Add((x, y)); 
+ 
+     // TODO Start Problem 5
         // ADD CODE HERE
 
+        if (maze.IsEnd(x, y))
+        {
+            results.Add(currPath.AsString());
+            
+        }
+       else
+        {
+            // Try moving in all four directions (up, down, left, right)
+            int[] dx = { 0, 0, -1, 1 };
+            int[] dy = { -1, 1, 0, 0 };
+
+            for (int i = 0; i < 4; i++)
+            {
+                int newX = x + dx[i];
+                int newY = y + dy[i];
+
+                if (maze.IsValidMove(currPath, newX, newY))
+                {
+                    SolveMaze(results, maze, newX, newY, currPath);
+                }
+            }
+    }
         // results.Add(currPath.AsString()); // Use this to add your path to the results array keeping track of complete maze solutions when you find the solution.
+        currPath.RemoveAt(currPath.Count - 1); // Use this to remove the last position from the current path when backtracking.
     }
 }
