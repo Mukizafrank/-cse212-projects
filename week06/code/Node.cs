@@ -13,6 +13,10 @@ public class Node
     {
         // TODO Start Problem 1
 
+        // prevent duplicates from being added to the tree
+        if (value == Data)
+            return;
+
         if (value < Data)
         {
             // Insert to the left
@@ -34,12 +38,44 @@ public class Node
     public bool Contains(int value)
     {
         // TODO Start Problem 2
-        return false;
+        // check if the value is equal to the current node's data
+        if (value == Data)
+            return true;
+
+        if (value < Data)
+        {
+            // check the left subtree
+            if (Left is null)
+                return false;
+            else
+                return Left.Contains(value);
+        }
+        else
+        {
+            // check the right subtree
+            if (Right is null)
+                return false;
+            else
+                return Right.Contains(value);
+        }
     }
 
     public int GetHeight()
     {
         // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        // check if the current node is null
+
+        // get the height of the left and right subtrees
+        var left = Left;
+        var right = Right;
+
+         int leftHeight  = (left  is null) ? 0 : left.GetHeight();
+         int rightHeight = (right is null) ? 0 : right.GetHeight();
+
+        // return the maximum height of the left and right subtrees
+
+        return 1 + Math.Max(leftHeight, rightHeight);
+
+
     }
 }

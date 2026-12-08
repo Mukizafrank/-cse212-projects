@@ -49,5 +49,21 @@ public static class Trees
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
     {
         // TODO Start Problem 5
+        // basee case
+        if (first > last)
+        {
+            return;
+        }
+        
+        // find the middle index of the current range
+        int mid = (first + last) / 2;
+
+        // insert the middle value into the BST
+
+        bst.Insert(sortedNumbers[mid]);
+        InsertMiddle(sortedNumbers, first, mid - 1, bst);
+        InsertMiddle(sortedNumbers, mid + 1, last, bst);
+
     }
+
 }
